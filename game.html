@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fast Shooting Game</title>
+
+    <style>
+        body{
+            text-align:center;
+            font-family:Arial;
+            background:#111;
+            color:white;
+        }
+
+        #gameArea{
+            width:400px;
+            height:400px;
+            background:#333;
+            margin:20px auto;
+            position:relative;
+            border:3px solid white;
+            overflow:hidden;
+        }
+
+        #target{
+            width:50px;
+            height:50px;
+            background:red;
+            border-radius:50%;
+            position:absolute;
+            cursor:pointer;
+        }
+
+        button{
+            padding:10px 20px;
+            font-size:16px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🔫 Fast Shooting Game</h1>
+<p>Score: <span id="score">0</span></p>
+
+<div id="gameArea">
+    <div id="target"></div>
+</div>
+
+<button onclick="startGame()">Start Game</button>
+
+<audio id="gunSound">
+    <source src="gun.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+let score = 0;
+let target = document.getElementById("target");
+let sound = document.getElementById("gunSound");
+let gameInterval;
+
+function moveTarget(){
+    let x = Math.random() * 350;
+    let y = Math.random() * 350;
+
+    target.style.left = x + "px";
+    target.style.top = y + "px";
+}
+
+function startGame(){
+    gameInterval = setInterval(moveTarget, 700); // يتحرك كل 0.7 ثانية
+}
+
+target.onclick = function(){
+    score++;
+    document.getElementById("score").innerText = score;
+
+    sound.currentTime = 0;
+    sound.play();
+}
+
+moveTarget();
+
+</script>
+
+</body>
+</html>
